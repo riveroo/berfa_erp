@@ -50,10 +50,12 @@ class OpeningBalance extends Model
                     'reference_id' => $openingBalance->id,
                 ]);
 
+                $isAssetOrExpense = in_array($openingBalance->account->type, ['asset', 'expense']);
+
                 // DEBIT
                 JournalDetail::create([
                     'journal_entry_id' => $journal->id,
-                    'account_id' => $openingBalance->account_id,
+                    'account_id' => $isAssetOrExpense ? $openingBalance->account_id : $openingBalance->counter_account_id,
                     'debit' => $openingBalance->amount,
                     'credit' => 0,
                     'created_at' => $openingBalance->date,
@@ -63,7 +65,7 @@ class OpeningBalance extends Model
                 // CREDIT
                 JournalDetail::create([
                     'journal_entry_id' => $journal->id,
-                    'account_id' => $openingBalance->counter_account_id,
+                    'account_id' => $isAssetOrExpense ? $openingBalance->counter_account_id : $openingBalance->account_id,
                     'debit' => 0,
                     'credit' => $openingBalance->amount,
                     'created_at' => $openingBalance->date,
@@ -87,10 +89,12 @@ class OpeningBalance extends Model
                     'reference_id' => $openingBalance->id,
                 ]);
 
+                $isAssetOrExpense = in_array($openingBalance->account->type, ['asset', 'expense']);
+
                 // DEBIT
                 JournalDetail::create([
                     'journal_entry_id' => $journal->id,
-                    'account_id' => $openingBalance->account_id,
+                    'account_id' => $isAssetOrExpense ? $openingBalance->account_id : $openingBalance->counter_account_id,
                     'debit' => $openingBalance->amount,
                     'credit' => 0,
                     'created_at' => $openingBalance->date,
@@ -100,7 +104,7 @@ class OpeningBalance extends Model
                 // CREDIT
                 JournalDetail::create([
                     'journal_entry_id' => $journal->id,
-                    'account_id' => $openingBalance->counter_account_id,
+                    'account_id' => $isAssetOrExpense ? $openingBalance->counter_account_id : $openingBalance->account_id,
                     'debit' => 0,
                     'credit' => $openingBalance->amount,
                     'created_at' => $openingBalance->date,
